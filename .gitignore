@@ -1,0 +1,13 @@
+# 运行产物与本地数据（一律不入库）
+*.jsonl
+*_state.json
+*_pool*.json
+*with_sid*.json
+*_log.json
+*.log
+runs/
+knowledge/
+__pycache__/
+node_modules/
+*.bak*
+.DS_Store

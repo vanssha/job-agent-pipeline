@@ -33,6 +33,7 @@
 决策层升级：LLM tool-calling 主循环（最多 8 轮）+ Tools（岗位池打分 / JD 读取 / 评分卡 / 受控触达）+ **双路 RAG**（字面 2-gram Jaccard + BGE 句向量，RRF 融合 k=60，向量路失效自动退化）。
 三把预置"评分尺"（FDE / 售前 / 技术销售）一条命令切换，默认 HITL 人审核后执行。
 完成一轮 code review，P0/P1/P2 全修复，附检索质量评测（7 条标注 query）。
+> 执行引擎基于开源第三方 CLI（[boss-agent-cli](https://github.com/can4hou6joeng4/boss-agent-cli)）提供平台命令通道；本项目自研的是编排与决策层——RAG、评分卡、风控锁与工具封装。
 弱点暴露：CLI 直连线上，**节奏慢、频繁触发平台风控**——这推动了第2代。
 
 ### 第2代 · ego 会话流水线

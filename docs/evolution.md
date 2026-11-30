@@ -38,7 +38,7 @@ CDP（Chrome DevTools Protocol）接管日常使用的 Chrome：cookie 由 Chrom
 
 ### 方案
 手搓 LLM Agent 包：
-- **主循环**：LLM tool-calling，最多 8 轮，目标是"扫描岗位池，给出今日触达建议"
+- **主循环**：LLM tool-calling，最多 8 轮，目标是"扫描岗位池，给出今日触达建议"（平台命令通道复用开源 CLI，自研的是编排与决策层——RAG、评分卡、风控锁与工具封装）
 - **Tools 层**：岗位池打分 / JD 读取 / 触达统计 / 评分卡打分 / 线上搜索 / 受控触达 / 状态快照
 - **双路 RAG**：字面路（字符 2-gram Jaccard）+ 语义路（BGE 句向量 + 余弦），RRF 融合（k=60），向量路失效自动退化单路，检索结果带溯源（目录/文件#段号）
 - **三把评分尺**：FDE / 售前 / 技术销售 三套 profile 一条命令切换
